@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - FrozenFood Ayyara</title>
+  <link rel="stylesheet" href="../css/login.css">
+</head>
+<body>
+  <div class="login-wrapper">
+    <!-- Sisi Kiri: Ajakan Belanja untuk Pelanggan -->
+    <div class="brand-side">
+        <div class="brand-badge">
+        <img src="../aset/Logo frozenfood_ayyara.png" alt="Logo FrozenFood Ayyara">
+    </div>
+
+      <span class="brand-tag">ANEKA FROZEN FOOD PILIHAN</span>
+      <h1>FrozenFood Ayyara</h1>
+      <p>
+        Butuh stok lauk praktis atau camilan enak di rumah? Pilih bakso, nugget, sosis, hingga dimsum favoritmu dari mana saja—tinggal checkout, langsung ambil di kasir tanpa antre!
+      </p>
+
+      <ul class="brand-highlights">
+        <li>✓ Produk selalu segar, higienis &amp; berkualitas</li>
+        <li>✓ Pesan online lebih cepat tanpa perlu antre lama</li>
+        <li>✓ Simpan menu favorit &amp; ulangi pesanan sekali klik</li>
+      </ul>
+    </div>
+
+    <!-- Sisi Kanan: Form Login -->
+    <div class="form-side">
+      <div class="form-header">
+        <h2>Selamat Datang!</h2>
+        <p>Masuk sekarang untuk mulai belanja stok frozen food favoritmu.</p>
+      </div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="kategori">Masuk Sebagai</label>
+          <div class="input-wrap">
+            <select id="kategori" required>
+              <option value="pelanggan">Pelanggan</option>
+              <option value="kasir">Kasir</option>
+              <option value="admin">Admin</option>
+              <option value="owner">Owner</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="username">Username</label>
+          <div class="input-wrap">
+            <input
+              type="text"
+              id="username"
+              placeholder="Masukkan username kamu"
+              autocomplete="username"
+              required
+            >
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-wrap">
+            <input
+              type="password"
+              id="password"
+              placeholder="Masukkan password kamu"
+              autocomplete="current-password"
+              required
+            >
+          </div>
+        </div>
+
+        <div class="form-options">
+          <label class="checkbox-label" for="showPassword">
+            <input type="checkbox" id="showPassword">
+            <span>Tampilkan password</span>
+          </label>
+        </div>
+
+        <div class="button-group">
+          <button type="submit" class="btn btn-login">Masuk Sekarang</button>
+          <button type="reset" class="btn btn-cancel">Reset</button>
+        </div>
+      </form>
+
+      <div class="form-footer">
+        <p>Baru pertama kali belanja di sini? <a href="registrasi.html">Daftar akun gratis</a></p>
+        <a href="../index.html" class="back-home">← Kembali ke halaman utama</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/login.js"></script>
+</body>
+</html>

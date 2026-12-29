@@ -1,0 +1,297 @@
+:root {
+  --or: #ff6a00;
+  --or-dark: #d94f00;
+  --or-light: #fff3e6;
+  --am: #ffa000;
+  --frost: #f4f7f9;
+  --ink: #1d2730;
+  --muted: #5a6a75;
+  --line: #d5dfe6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(255, 106, 0, 0.14), transparent 42%),
+    radial-gradient(circle at bottom right, rgba(255, 160, 0, 0.16), transparent 45%),
+    var(--frost);
+}
+
+.login-wrapper {
+  width: 100%;
+  max-width: 880px;
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 40px rgba(29, 39, 48, 0.12);
+}
+
+/* ===== Sisi Kiri: Branding ===== */
+.brand-side {
+  background: linear-gradient(145deg, #ff5100, var(--or) 55%, #ff981a);
+  color: #fff;
+  padding: 44px 38px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.brand-side::after {
+  content: "";
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  bottom: -70px;
+  right: -70px;
+  pointer-events: none;
+}
+
+.brand-badge {
+  width: 115px;
+  height: 115px;
+  border-radius: 100px;
+  background: #fff;
+  padding: 0;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+}
+
+.brand-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(1.65);
+}
+
+.brand-tag {
+  display: inline-block;
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  margin-bottom: 12px;
+}
+
+.brand-side h1 {
+  font: 700 30px Georgia, "Times New Roman", serif;
+  line-height: 1.25;
+  margin-bottom: 14px;
+}
+
+.brand-side p {
+  font-size: 14.5px;
+  line-height: 1.65;
+  opacity: 0.94;
+  margin-bottom: 26px;
+}
+
+.brand-highlights {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.12);
+  padding: 16px 18px;
+  border-radius: 12px;
+}
+
+/* ===== Sisi Kanan: Form ===== */
+.form-side {
+  padding: 42px 38px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.form-header {
+  margin-bottom: 24px;
+}
+
+.form-header h2 {
+  font: 700 24px Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.form-header p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.input-wrap input,
+.input-wrap select {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  font: 14px "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: #fff;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.input-wrap input::placeholder {
+  color: #96a4ae;
+}
+
+.input-wrap input:focus,
+.input-wrap select:focus {
+  outline: none;
+  border-color: var(--or);
+  box-shadow: 0 0 0 3.5px rgba(255, 106, 0, 0.16);
+}
+
+.form-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4px 0 22px;
+}
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--or);
+  cursor: pointer;
+}
+
+.button-group {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  height: 44px;
+  border: none;
+  border-radius: 10px;
+  font: 700 15px Georgia, serif;
+  cursor: pointer;
+  transition: transform 0.1s, filter 0.15s, background 0.15s;
+}
+
+.btn:active {
+  transform: translateY(2px);
+}
+
+.btn-login {
+  flex: 1;
+  background: linear-gradient(90deg, var(--or), #ff851b);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(255, 106, 0, 0.3);
+}
+
+.btn-login:hover {
+  filter: brightness(1.06);
+}
+
+.btn-cancel {
+  padding: 0 20px;
+  background: #eef3f6;
+  color: var(--muted);
+}
+
+.btn-cancel:hover {
+  background: #e1e9ee;
+  color: var(--ink);
+}
+
+.form-footer {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid #edf2f5;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-footer a {
+  color: var(--or);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.form-footer a:hover {
+  text-decoration: underline;
+}
+
+.form-footer .back-home {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.form-footer .back-home:hover {
+  color: var(--or-dark);
+}
+
+/* ===== Responsif Layar HP / Tablet ===== */
+@media (max-width: 760px) {
+  .login-wrapper {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+  }
+
+  .brand-side {
+    padding: 30px 26px;
+  }
+
+  .brand-highlights {
+    display: none;
+  }
+
+  .form-side {
+    padding: 30px 26px;
+  }
+}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Kasir - FrozenFood Ayyara</title>
+  <link rel="stylesheet" href="../css/dashboard_kasir.css">
+</head>
+<body>
+  <header class="top">
+    <h1>FROZEN FOOD AYYARA</h1>
+    <div class="who">
+      <span>Selamat datang, <b id="namaKasir">kasir</b></span>
+      <button class="btn gray" id="btnLogout">Logout</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="langsung">Kasir Langsung</button>
+    <button class="tab" data-tab="aplikasi">Pesanan Aplikasi <span class="badge" id="badge" hidden>0</span></button>
+  </nav>
+
+  <main>
+    <!-- ===== KASIR LANGSUNG ===== -->
+    <section class="panel active" id="tab-langsung">
+      <div class="pos">
+        <div class="left">
+          <div class="meta">
+            <label>No. Transaksi<input id="noTrx" readonly></label>
+            <label>Tanggal<input id="tglTrx" readonly></label>
+            <label class="grow">Cari barang<input id="cariBarang" placeholder="Ketik nama atau kode barang"></label>
+          </div>
+          <div id="produk" class="produk"></div>
+        </div>
+
+        <aside class="cart">
+          <div class="cart-head"><h2>Keranjang</h2><div><button class="link" id="btnKosong">Hapus</button><button class="link" id="btnRefresh">Refresh</button></div></div>
+          <ul id="cart" class="items"></ul>
+          <div class="pay">
+            <div class="row total"><span>Total Bayar</span><b id="total">Rp 0</b></div>
+            <label>Uang Tunai<input id="uang" type="number" min="0" placeholder="0"></label>
+            <div class="quick"><button data-q="pas">Uang pas</button><button data-q="50000">50.000</button><button data-q="100000">100.000</button></div>
+            <div class="row"><span>Kembalian</span><b id="kembali">Rp 0</b></div>
+            <button class="btn pay-btn" id="bayar" disabled>Bayar &amp; Cetak</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== PESANAN APLIKASI ===== -->
+    <section class="panel" id="tab-aplikasi">
+      <div class="pos">
+        <div class="left">
+          <div class="meta">
+            <label class="grow">Cari pesanan<input id="o-cari" placeholder="ID, nama pelanggan, atau status"></label>
+            <button class="btn am" id="o-ref">Refresh</button>
+            <button class="btn bl" id="o-seed">Pesanan contoh</button>
+          </div>
+          <h2 class="sub-h">Daftar Pesanan Aplikasi</h2>
+          <div class="tbl"><table>
+            <thead><tr><th>ID Transaksi</th><th>Nama Pelanggan</th><th>Tanggal</th><th>Detail Barang</th><th>Total</th><th>Status</th></tr></thead>
+            <tbody id="o-body"></tbody>
+          </table></div>
+        </div>
+
+        <aside class="cart">
+          <div class="cart-head"><h2>Detail Pesanan</h2></div>
+          <div id="o-detail" class="items"></div>
+          <div class="pay">
+            <div class="row total"><span>Total Bayar</span><b id="o-total">Rp 0</b></div>
+            <label>Uang Tunai<input id="o-uang" type="number" min="0" placeholder="0"></label>
+            <div class="quick"><button data-q="pas" id="o-pas">Uang pas</button></div>
+            <div class="row"><span>Kembalian</span><b id="o-kembali">Rp 0</b></div>
+            <button class="btn pay-btn" id="o-bayar" disabled>Konfirmasi Bayar &amp; Cetak</button>
+            <button class="btn cancel" id="o-batal" disabled>Batalkan Pesanan</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" role="status"></div>
+  <div id="struk"></div>
+  <script src="../js/dashboard_kasir.js"></script>
+</body>
+</html>

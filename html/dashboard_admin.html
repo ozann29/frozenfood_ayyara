@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin - FrozenFood Ayyara</title>
+  <link rel="stylesheet" href="../css/dashboard_admin.css">
+</head>
+<body>
+  <header class="top">
+    <h1>FROZEN FOOD AYYARA</h1>
+    <div class="who">
+      <span>Selamat datang, <b id="namaAdmin">Admin</b></span>
+      <button class="btn gray" id="btnLogout">Logout</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="barang">Kelola Barang</button>
+    <button class="tab" data-tab="pelanggan">Kelola Pelanggan</button>
+    <button class="tab" data-tab="transaksi">Riwayat Transaksi</button>
+    <button class="tab" data-tab="laporan">Laporan</button>
+    <button class="tab" data-tab="pegawai">Kelola Akun Pegawai</button>
+  </nav>
+
+  <main>
+    <!-- ===== KELOLA BARANG ===== -->
+    <section class="panel active" id="tab-barang">
+    <div class="card">
+      <div class="grid">
+        <label>ID Barang<input id="b-id" readonly></label>
+        <label>Nama Barang<input id="b-nama"></label>
+        <label>Harga (Rp)<input id="b-harga" type="number" min="0"></label>
+        <label>Stok<input id="b-stok" type="number" min="0"></label>
+        <label>Satuan<select id="b-satuan"><option>pack</option><option>kg</option><option>pcs</option><option>box</option></select></label>
+        <label>Gambar (maks. 300 KB)<input id="b-img" type="file" accept="image/*"></label>
+      </div>
+      <img id="b-prev" class="prev" alt="Pratinjau gambar" hidden>
+      <div class="actions">
+        <button class="btn g" id="b-add">Tambah</button>
+        <button class="btn bl" id="b-upd">Update</button>
+        <button class="btn r" id="b-del">Delete</button>
+        <button class="btn y" id="b-ref">Reset form</button>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>Gambar</th><th>ID Barang</th><th>Nama Barang</th><th>Harga</th><th>Stok</th><th>Satuan</th></tr></thead>
+        <tbody id="b-body"></tbody>
+      </table></div>
+    </div></section>
+
+    <!-- ===== KELOLA PELANGGAN ===== -->
+    <section class="panel" id="tab-pelanggan"><div class="card">
+      <div class="grid">
+        <label>ID Pelanggan<input id="p-id" readonly></label>
+        <label>Nama Pelanggan<input id="p-nama"></label>
+        <label>Username<input id="p-user"></label>
+        <label>Password<input id="p-pass"></label>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>ID Pelanggan</th><th>Nama Pelanggan</th><th>Username</th><th>Password</th></tr></thead>
+        <tbody id="p-body"></tbody>
+      </table></div>
+      <div class="actions end">
+        <button class="btn y" id="p-ref">Refresh</button>
+        <button class="btn o" id="p-upd">Update</button>
+        <button class="btn r" id="p-del">Delete</button>
+      </div>
+    </div></section>
+
+    <!-- ===== RIWAYAT TRANSAKSI ===== -->
+    <section class="panel" id="tab-transaksi"><div class="card">
+      <div class="search">
+        <input id="t-cari" placeholder="Cari ID customer / tanggal / barang">
+        <button class="btn g" id="t-cariBtn">Cari Laporan</button>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>ID Customer</th><th>Tanggal Pembelian</th><th>Barang yang Dibeli</th><th>Jumlah</th><th>Harga Total Barang</th><th>Total Pembelian</th></tr></thead>
+        <tbody id="t-body"></tbody>
+      </table></div>
+      <div class="foot">
+        <div class="total">Total Pemasukan: <b id="t-total">Rp 0</b></div>
+        <div class="actions">
+          <button class="btn bl" id="t-seed">Isi data contoh</button>
+          <button class="btn y" id="t-ref">Refresh</button>
+          <button class="btn r" id="t-del">Delete</button>
+        </div>
+      </div>
+    </div></section>
+
+    <!-- ===== LAPORAN ===== -->
+    <section class="panel" id="tab-laporan"><div class="card">
+      <div class="grid">
+        <label>Pemasukan<input id="l-masuk" readonly></label>
+        <label>Pengeluaran (Rp)<input id="l-keluar" type="number" min="0"></label>
+        <label>Keterangan<input id="l-ket"></label>
+        <label>Tanggal<input id="l-tgl" type="date"></label>
+        <label>Laba Bersih<input id="l-laba" readonly></label>
+      </div>
+      <div class="actions">
+        <button class="btn o" id="l-ref">Refresh</button>
+        <button class="btn bl" id="l-add">Simpan</button>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>Pemasukan</th><th>Pengeluaran</th><th>Keterangan</th><th>Tanggal Pengeluaran</th><th>Laba Bersih</th></tr></thead>
+        <tbody id="l-body"></tbody>
+      </table></div>
+      <div class="actions end">
+        <button class="btn am" id="l-upd">Update</button>
+        <button class="btn r" id="l-del">Delete</button>
+        <button class="btn g" id="l-print">Print</button>
+      </div>
+    </div></section>
+
+    <!-- ===== KELOLA AKUN PEGAWAI ===== -->
+    <section class="panel" id="tab-pegawai"><div class="card">
+      <h2>Form Data Pegawai</h2>
+      <div class="search">
+        <input id="g-cari" placeholder="Cari ID / nama">
+        <button class="btn g" id="g-cariBtn">Cari</button>
+        <button class="btn am" id="g-ref">Refresh</button>
+      </div>
+      <div class="grid">
+        <label>ID Akun<input id="g-id"></label>
+        <label>Nama Pegawai<input id="g-nama"></label>
+        <label>Username<input id="g-user"></label>
+        <label>Password<input id="g-pass"></label>
+        <label>Jabatan<select id="g-jab"><option value="owner">Owner</option><option value="admin">Admin</option><option value="kasir">Kasir</option></select></label>
+      </div>
+      <div class="actions">
+        <button class="btn g" id="g-add">Tambah</button>
+        <button class="btn bl" id="g-upd">Update</button>
+        <button class="btn r" id="g-del">Delete</button>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>ID Akun</th><th>Nama Pegawai</th><th>Username</th><th>Password</th><th>Jabatan</th></tr></thead>
+        <tbody id="g-body"></tbody>
+      </table></div>
+      <div class="actions end"><button class="btn big" id="g-print">Cetak Laporan</button></div>
+    </div></section>
+  </main>
+
+  <div id="toast" role="status"></div>
+  <script src="../js/dashboard_admin.js"></script>
+</body>
+</html>

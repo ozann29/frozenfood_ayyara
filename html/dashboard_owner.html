@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Owner - FrozenFood Ayyara</title>
+  <link rel="stylesheet" href="/css/dashboard_owner.css">
+</head>
+<body>
+  <header class="top">
+    <div><h1>FROZEN FOOD AYYARA</h1><p>Dashboard Owner</p></div>
+    <div class="who"><span>Selamat datang, <b id="namaOwner">Owner</b></span><button class="btn gray" id="btnLogout">Logout</button></div>
+  </header>
+
+  <section class="stats">
+    <button class="stat blue" data-go="beli"><small>Total Pendapatan</small><b id="s-pend">Rp 0</b><em id="s-laba">Laba Bersih: Rp 0</em></button>
+    <button class="stat green" data-go="beli"><small>Total Transaksi</small><b id="s-trx">0 pesanan</b><em>Aplikasi &amp; kasir langsung</em></button>
+    <button class="stat orange" data-go="stok"><small>Sisa Stok</small><b id="s-stok">0 Kemasan</b><em>Semua barang</em></button>
+    <button class="stat red" data-go="kritis"><small>Stok Kritis</small><b id="s-kritis">0 Produk</b><em id="s-habis">Segera restock!</em></button>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="beli">Laporan Pembelian</button>
+    <button class="tab" data-tab="grafik">Grafik Penjualan</button>
+    <button class="tab" data-tab="stok">Monitoring Sisa Barang</button>
+    <button class="tab" data-tab="keu">Laporan Keuangan</button>
+  </nav>
+
+  <main>
+    <!-- LAPORAN PEMBELIAN -->
+    <section class="panel active" id="tab-beli"><div class="card">
+      <div class="filters">
+        <label>Filter Periode<select id="f-periode"><option value="semua">Semua Waktu</option><option value="bulan">Bulan Ini</option><option value="minggu">Minggu Ini</option></select></label>
+        <label class="grow">Cari ID / Nama<input id="f-cari" placeholder="ID transaksi, pelanggan, atau produk"></label>
+        <button class="btn am" id="f-btn">Cari</button>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>No</th><th>ID Transaksi</th><th>Tanggal</th><th>Pelanggan</th><th>Produk</th><th>Qty</th><th>Total Harga</th><th>Jalur</th><th>Status</th></tr></thead>
+        <tbody id="b-body"></tbody>
+      </table></div>
+      <div class="foot"><div class="total">Total Pendapatan Terfilter: <b id="b-total">Rp 0</b></div>
+        <div class="acts"><button class="btn g" data-refresh>Refresh</button><button class="btn bl" data-print>Cetak Laporan</button></div></div>
+    </div></section>
+
+    <!-- GRAFIK PENJUALAN -->
+    <section class="panel" id="tab-grafik"><div class="card">
+      <div class="filters">
+        <label>Periode<select id="g-jalur"><option value="semua">Semua Metode</option><option value="app">Via Aplikasi</option><option value="langsung">Langsung</option></select></label>
+        <h2 class="grow">Grafik Penjualan Produk</h2>
+        <button class="btn am" data-refresh>Refresh</button>
+      </div>
+      <div class="charts">
+        <div class="box"><h3>5 Produk Terlaris (jumlah terjual)</h3><div class="bars" id="bars"></div></div>
+        <div class="box"><h3>Perbandingan Jalur Penjualan</h3><div class="pie" id="pie"></div><div id="legend" class="legend"></div></div>
+      </div>
+      <div class="foot"><div class="total">Laba Bersih: <b id="g-laba">Rp 0</b></div><div class="acts"><button class="btn g" data-print>Cetak Grafik</button></div></div>
+    </div></section>
+
+    <!-- MONITORING SISA BARANG -->
+    <section class="panel" id="tab-stok"><div class="card">
+      <div class="filters">
+        <label>Filter Status<select id="s-filter"><option value="semua">Semua</option><option value="aman">Aman (&gt; 10)</option><option value="kritis">Kritis (1–10)</option><option value="habis">Habis (0)</option></select></label>
+        <label class="grow">Cari<input id="s-cari" placeholder="ID atau nama barang"></label>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>No</th><th>ID Barang</th><th>Nama Barang</th><th>Harga</th><th>Sisa Barang</th><th>Status</th></tr></thead>
+        <tbody id="s-body"></tbody>
+      </table></div>
+      <div class="foot"><div class="total" id="s-info"></div><div class="acts"><button class="btn bl" data-print>Cetak Laporan Stok</button></div></div>
+    </div></section>
+
+    <!-- LAPORAN KEUANGAN -->
+    <section class="panel" id="tab-keu"><div class="card">
+      <div class="tbl"><table>
+        <thead><tr><th>Pemasukan</th><th>Pengeluaran</th><th>Keterangan</th><th>Tanggal Pengeluaran</th><th>Laba Bersih</th></tr></thead>
+        <tbody id="k-body"></tbody>
+      </table></div>
+      <div class="foot"><div class="total">Total Pengeluaran: <b id="k-total">Rp 0</b></div>
+        <div class="acts"><button class="btn g" data-refresh>Refresh</button><button class="btn am" data-print>Cetak Laporan</button></div></div>
+    </div></section>
+  </main>
+
+  <div id="toast" role="status"></div>
+  <script src="/js/dashboard_owner.js"></script>
+</body>
+</html>
